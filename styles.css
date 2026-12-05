@@ -30,8 +30,9 @@ section[id] { scroll-margin-block-start: 2rem; }
 .site-header { background: var(--dark); color: #fff8ec; border-block-end: 1px solid #ffffff1c; }
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.58rem; width: max-content; font-size: 1.38rem; font-weight: 800; line-height: 1.15; }
-.brand-name { display: flex; align-items: baseline; gap: 0.42em; white-space: nowrap; }
-.brand-credit { border-inline-start: 1px solid currentColor; padding-inline-start: 0.65em; color: var(--gold); font-size: 0.66em; font-weight: 600; }
+.brand-name { display: flex; align-items: baseline; gap: 0.35em; white-space: nowrap; }
+.brand-separator { color: var(--gold); font-size: 0.75em; }
+.brand-credit { color: #f2a6bf; font: 700 1.05em/1 "Aref Ruqaa", Tahoma, serif; }
 .brand small { display: block; color: var(--gold); font: 700 0.61rem/1.5 "Kantumruy Pro", Arial, sans-serif; letter-spacing: 0.2em; }
 .brand-mark { display: grid; place-items: center; width: 43px; height: 43px; color: var(--dark); background: var(--gold); border-radius: 45% 45% 45% 12%; font: 1.7rem/1 Georgia, serif; }
 .site-header nav, footer nav { display: flex; flex-wrap: wrap; gap: 0.55rem 2rem; }
@@ -41,8 +42,27 @@ section[id] { scroll-margin-block-start: 2rem; }
 .header-cta:hover, .menu-button:hover { background: #f2bd7f20; }
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   color: #fff8ec;
-  background: linear-gradient(270deg, #21150ff7 0%, #21150fd5 33%, #21150f35 65%, #21150f10 100%), #42291c url("./hero.jpg") 50% 47% / cover no-repeat;
+  background: #42291c;
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero::before {
+  z-index: -2;
+  background: url("./hero.jpg") 50% top / cover no-repeat;
+  transform: scale(1.14);
+  transform-origin: 28% top;
+}
+.hero::after {
+  z-index: -1;
+  background: linear-gradient(270deg, #21150ff7 0%, #21150fd5 33%, #21150f35 65%, #21150f10 100%);
 }
 .hero-inner { display: grid; align-items: center; min-height: clamp(510px, 67vh, 710px); padding-block: 70px; }
 .hero-copy { max-width: 590px; }
@@ -113,26 +133,27 @@ footer { color: #f1e3d4; background: var(--dark); }
   .header-inner { flex-wrap: wrap; padding-block: 0.75rem; gap: 0.6rem; }
   .site-header nav { order: 4; flex-basis: 100%; gap: 0.5rem 1rem; }
   .menu-button { margin-inline-start: auto; }
-  .hero { background-position: 38% 50%; }
+  .hero::before { background-position: 41% top; }
   .hero-inner { min-height: 490px; }
   .path-grid { grid-template-columns: 1fr; }
   .path-card { min-height: 168px; }
   .lesson-layout { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 520px) {
   .header-inner .brand { font-size: 1rem; gap: 0.38rem; }
   .header-inner .brand-mark { width: 32px; height: 32px; font-size: 1.3rem; }
   .header-cta, .menu-button { padding-inline: 0.5rem; }
-  .hero {
-    background-image: linear-gradient(270deg, #21150fe8, #21150f74), url("./hero.jpg");
-    background-position: 35% 50%;
-  }
+}
+
+@media (max-width: 440px) {
+  .hero::before { background-position: 44% top; }
+  .hero::after { background: linear-gradient(270deg, #21150fe8, #21150f74); }
   .hero h1 { font-size: clamp(2.6rem, 12vw, 3.7rem); }
   footer nav { gap: 0.5rem 1rem; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .header-inner .brand { flex-basis: 100%; }
   .menu-button { margin-inline-start: 0; }
 }
