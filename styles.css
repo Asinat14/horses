@@ -30,6 +30,8 @@ section[id] { scroll-margin-block-start: 2rem; }
 .site-header { background: var(--dark); color: #fff8ec; border-block-end: 1px solid #ffffff1c; }
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.58rem; width: max-content; font-size: 1.38rem; font-weight: 800; line-height: 1.15; }
+.brand-name { display: flex; align-items: baseline; gap: 0.42em; white-space: nowrap; }
+.brand-credit { border-inline-start: 1px solid currentColor; padding-inline-start: 0.65em; color: var(--gold); font-size: 0.66em; font-weight: 600; }
 .brand small { display: block; color: var(--gold); font: 700 0.61rem/1.5 "Kantumruy Pro", Arial, sans-serif; letter-spacing: 0.2em; }
 .brand-mark { display: grid; place-items: center; width: 43px; height: 43px; color: var(--dark); background: var(--gold); border-radius: 45% 45% 45% 12%; font: 1.7rem/1 Georgia, serif; }
 .site-header nav, footer nav { display: flex; flex-wrap: wrap; gap: 0.55rem 2rem; }
@@ -128,4 +130,9 @@ footer { color: #f1e3d4; background: var(--dark); }
   }
   .hero h1 { font-size: clamp(2.6rem, 12vw, 3.7rem); }
   footer nav { gap: 0.5rem 1rem; }
+}
+
+@media (max-width: 380px) {
+  .header-inner .brand { flex-basis: 100%; }
+  .menu-button { margin-inline-start: 0; }
 }
